@@ -1,0 +1,22 @@
+{
+  "//": "Tests run in Node, so they may use Node's APIs; the app may not. Keeping them in a separate project is what lets `tsconfig.app.json` list only `vite/client`, so that app code referring to `process` or `Buffer` fails to compile instead of shipping a Node global to a browser. A `/// <reference types=\"node\" />` in one test file does not achieve this: a type reference is added to the whole program, so it hands Node's globals to the app source too.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client", "node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*.test.ts", "src/**/*.test.tsx"]
+}
