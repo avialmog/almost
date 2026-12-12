@@ -145,6 +145,45 @@ describe('the limit of the method, computed rather than hoped for', () => {
     expect(() => multiplyByFft(a, b, base)).toThrow(BignumError)
     expect(() => multiplyByFft(a, b, base, { checkExactness: false })).not.toThrow()
   })
+
+  it('and random digits of the same length come out right, which is what makes it dangerous', () => {
+    // Found while porting this module to C#, and it changes how the failure should be thought
+    // about. Same base, same length, sixteen times over the stated limit — with random digits
+    // instead of all ones short of the base, the product is *exactly* correct, and the rounding
+    // margin is nowhere near the half that would break it.
+    //
+    // The bound is a worst case and the worst case is every digit at its maximum, which makes
+    // every convolution coefficient as large as it can be at once. Random coefficients average
+    // about a third of that and their errors do not line up, so a test suite that multiplies
+    // random numbers will never find this failure however large it goes. The guard has to come
+    // from the arithmetic, because measurement will not supply it.
+    const base = 2 ** 20
+    const size = 1024
+    let state = 77
+    const digits = Array.from({ length: size }, () => {
+      state = (state * 1103515245 + 12345) % 2 ** 31
+      return Math.floor((state / 2 ** 31) * base)
+    })
+    digits[size - 1] = Math.max(1, digits[size - 1]!)
+
+    const margin = roundingMargin(digits, digits)
+    expect(margin.exact).toBe(true)
+    expect(margin.worst).toBeLessThan(0.2)
+
+    // Verified against BigInt, which does no rounding: reconstruct both numbers from their
+    // digits and compare the products exactly.
+    const asBigInt = (coefficients: readonly number[]) => {
+      const big = BigInt(base)
+      let value = 0n
+      for (let i = coefficients.length - 1; i >= 0; i--) {
+        value = value * big + BigInt(coefficients[i]!)
+      }
+      return value
+    }
+    const product = multiplyByFft(digits, digits, base, { checkExactness: false })
+    const truth = asBigInt(digits)
+    expect(asBigInt(product)).toBe(truth * truth)
+  })
 })
 
 describe('polynomials, which is the same operation without the carrying', () => {

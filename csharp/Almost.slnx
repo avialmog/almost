@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Almost.Numerics.Tests/Almost.Numerics.Tests.csproj" />
+  <Project Path="Almost.Numerics/Almost.Numerics.csproj" />
+</Solution>

@@ -11,11 +11,18 @@ export default defineConfig({
   base: '/almost/',
   plugins: [react()],
   test: {
-    // Node by default, jsdom only where a component actually needs a document. Every test
+    // Node by default, and jsdom only where a component actually needs a document. Every test
     // file gets its own environment, so defaulting to jsdom cost 1.1 seconds of setup per
     // file — 94% of the whole suite's running time for the numerics modules, which never
     // touch the DOM.
+    //
+    // A component test opts in with a docblock at the top of its own file:
+    //
+    //     // @vitest-environment jsdom
+    //
+    // which is where this belongs now. The `environmentMatchGlobs` option that used to do it
+    // from here was removed in Vitest 4, and it failed loudly in the type-check rather than
+    // quietly at run time — the better of the two ways for a removed option to go.
     environment: 'node',
-    environmentMatchGlobs: [['src/**/*.test.tsx', 'jsdom']],
   },
 })

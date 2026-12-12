@@ -145,6 +145,12 @@ describe('the failures, which are not footnotes', () => {
   })
 
   it('different starting points give different answers, all of them "converged"', () => {
+    // The assertion is deliberately weak, and the reason is worth stating. "Decided by the
+    // starting point" is not "the nearest minimum wins": the initial simplex spans a full step
+    // along each axis, an expansion can double that, and the shape can cross a ridge in one
+    // move. The C# port of this test started out expecting one minimum per quadrant and found
+    // (3, 2) from three of four quadrants, including from (-4, 4). So the only safe claim is
+    // that the start matters — not that it predicts the answer.
     const found = new Set<string>()
     for (const start of [
       [4, 4],

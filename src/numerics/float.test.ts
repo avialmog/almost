@@ -155,6 +155,22 @@ describe('summation', () => {
     expect(sumNaive(hard)).toBe(0)
   })
 
+  it('and compensated summation is a large improvement, not a guarantee', () => {
+    // Found by accident: the C# port of this module mistyped one fewer 1, and the test it
+    // broke turned out to be more informative than this one. With *seven* ones instead of
+    // nine, Kahan returns 8 — close, and wrong — while Neumaier returns exactly 7.
+    //
+    // The reason is that Kahan's compensation term is itself rounded, at a scale where the
+    // gap between doubles is 2. It never settles: it alternates -1, 0, +1 as the ones go in,
+    // and whichever value it happens to hold at the end is carried into the answer. Nine
+    // ones land on a step where it is zero, which is why the case above looks perfect.
+    const seven = [1e16, 1, 1, 1, 1, 1, 1, 1, -1e16]
+    expect(seven.filter((value) => value === 1)).toHaveLength(7)
+    expect(sumNaive(seven)).toBe(0)
+    expect(sumNeumaier(seven)).toBe(7)
+    expect(sumKahan(seven)).toBe(8)
+  })
+
   it.each([
     ['kahan', sumKahan],
     ['neumaier', sumNeumaier],

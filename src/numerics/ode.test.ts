@@ -251,6 +251,39 @@ describe('Dormand–Prince: ask for accuracy, not for a step size', () => {
     expect(solution.rejected).toBeGreaterThan(0)
   })
 
+  it('can have its step capped by stability rather than by accuracy', () => {
+    // Found while porting this module to C#, and it contradicts the obvious reading of the
+    // step-size tests above. y' = -200ty decays to nothing by t = 0.5, so from there on the
+    // solution is flat, the error estimate is zero, and the steps ought to grow to the cap.
+    //
+    // They do not. They sit at about 0.01 for the whole remaining interval. The decay rate is
+    // -200t, which grows with t, and an explicit method is stable only while the product of
+    // the rate and the step is roughly below 3 in magnitude; at t = 1.6 that pins h near 0.01
+    // however little accuracy is being asked for. Push past it and the error estimate
+    // explodes, so the controller backs off — the accuracy machinery enforcing a stability
+    // limit it knows nothing about.
+    //
+    // The consequence: an adaptive explicit solver on a stiff problem does not fail. It quietly
+    // does a hundred times the work it looks like it should need, and the step size is the only
+    // place that shows.
+    const decaying: Derivative = (t, y) => [-200 * t * y[0]!]
+    const solution = dormandPrince(decaying, 0, 2, [1], { tolerance: 1e-9 })
+
+    const tail: number[] = []
+    for (let i = 1; i < solution.steps.length; i += 1) {
+      if (solution.steps[i - 1]!.t > 1) {
+        tail.push(solution.steps[i]!.t - solution.steps[i - 1]!.t)
+      }
+    }
+    expect(tail.length).toBeGreaterThan(50)
+    // A rate of -300 at t = 1.5 and a product limit of 3 give h of about 0.01, which is what
+    // comes out of the controller.
+    for (const h of tail) {
+      expect(h).toBeGreaterThan(0.002)
+      expect(h).toBeLessThan(0.02)
+    }
+  })
+
   it('costs fewer derivative calls than fixed-step RK4 for the same accuracy', () => {
     const target = 1e-9
     const adaptive = dormandPrince(oscillator, 0, 20, [1, 0], { tolerance: 1e-11 })
