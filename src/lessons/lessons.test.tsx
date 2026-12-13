@@ -92,6 +92,7 @@ const SHOWS_NAN_DELIBERATELY = new Set([
   'money', // an IRR with two roots and no single answer
   'random', // sqrt(-2 * log(0)) in the Box–Muller guard
   'probability', // a softmax that returns no distribution
+  'sorting', // the one value no comparator can place in an order
 ])
 
 describe('every lesson renders', () => {

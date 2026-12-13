@@ -82,6 +82,10 @@
       "title": "Computing an integral",
       "summary": "Trapezoid, Simpson, Romberg and Gauss — and when each pays"
     },
+    "derivatives": {
+      "title": "Numerical differentiation",
+      "summary": "The finite difference, the optimal step, and the complex step that is exact to the last bit"
+    },
     "ode": {
       "title": "Stepping time forward",
       "summary": "Three different ways an ODE solver fails"
@@ -113,6 +117,10 @@
     "random": {
       "title": "Pseudorandom numbers",
       "summary": "Every triple of RANDU's output lies on one of fifteen planes. Exactly, not approximately"
+    },
+    "sorting": {
+      "title": "Sorting and selection",
+      "summary": "A comparator is a claim, and NaN breaks it — and the check for it too"
     },
     "kepler": {
       "title": "Where is the planet",
