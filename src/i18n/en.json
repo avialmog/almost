@@ -1,0 +1,137 @@
+{
+  "site": {
+    "name": "Almost",
+    "tagline": "The mathematics a computer can do — and everywhere it is only almost right",
+    "description": "An interactive collection of numerical methods: what they do, where they break, and how to tell when it happens."
+  },
+  "nav": {
+    "home": "Start",
+    "about": "About",
+    "sections": {
+      "numbers": "The numbers themselves",
+      "linear": "Linear algebra",
+      "functions": "Functions",
+      "dynamics": "Dynamics",
+      "optimisation": "Optimisation",
+      "applications": "Applications"
+    },
+    "skipToContent": "Skip to content",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "ui": {
+    "language": "עברית",
+    "languageLabel": "Language",
+    "theme": {
+      "label": "Colour scheme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Match the system"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "runAgain": "Run it again",
+    "reset": "Reset",
+    "sourceNote": "Every number on this page is computed here and now, in the browser. Nothing is pre-baked.",
+    "readingTime": "{{count}} min read"
+  },
+  "chart": {
+    "showTable": "Show the numbers",
+    "hideTable": "Hide the numbers",
+    "tableCaption": "The plotted values",
+    "seriesColumn": "Series",
+    "noData": "Nothing to plot",
+    "undrawable": "off scale"
+  },
+  "home": {
+    "title": "Almost",
+    "lead": "A computer does not do mathematics. It does something very like it, most of the time.",
+    "body": [
+      "Every real number a computer holds is an approximation. Every integral it computes is a finite sum. Every derivative is a difference. Every solution to a system of equations is the exact solution to a slightly different system. Usually none of that matters — and when it does, it almost always matters quietly.",
+      "This collection goes through the methods one at a time and, in each, looks for the place where it breaks. Not as a list of warnings: the place where a method breaks is exactly the place where you find out what it was really doing.",
+      "Every claim on these pages is measured in code rather than quoted. Where a measurement contradicted what I had written — which happened about half the time — the text was corrected and the measurement kept."
+    ],
+    "startHere": "Start here",
+    "whyName": "Why \"Almost\"",
+    "whyNameBody": "The classic book on this subject is under copyright with an unusually restrictive licence. The methods themselves are public mathematics; the implementations here were written from the mathematics, not from the book. \"Almost\" is also an accurate description of what numerical computation returns."
+  },
+  "lessons": {
+    "float": {
+      "title": "What a computer actually holds",
+      "summary": "IEEE 754, and why 0.1 + 0.2 is not 0.3"
+    },
+    "roots": {
+      "title": "Finding a zero",
+      "summary": "Bisection, Newton and the ground between: speed against safety"
+    },
+    "linalg": {
+      "title": "Solving a system",
+      "summary": "Pivoting, conditioning, and why a small residual proves nothing"
+    },
+    "interp": {
+      "title": "Through the points",
+      "summary": "The Runge phenomenon, Chebyshev nodes, and splines"
+    },
+    "quadrature": {
+      "title": "Computing an integral",
+      "summary": "Trapezoid, Simpson, Romberg and Gauss — and when each pays"
+    },
+    "ode": {
+      "title": "Stepping time forward",
+      "summary": "Three different ways an ODE solver fails"
+    },
+    "fft": {
+      "title": "The Fourier transform",
+      "summary": "From n² to n log n, and what happens above Nyquist"
+    },
+    "neldermead": {
+      "title": "The downhill simplex",
+      "summary": "Minimising without derivatives — and without promises"
+    },
+    "linprog": {
+      "title": "Dantzig's simplex",
+      "summary": "The same name, a completely different algorithm — and this one proves it"
+    },
+    "kepler": {
+      "title": "Where is the planet",
+      "summary": "Kepler's equation: the problem root-finders exist for"
+    },
+    "orbit": {
+      "title": "The orbit that does not close",
+      "summary": "Integrating gravity, and two conserved quantities that check the solver"
+    },
+    "fitting": {
+      "title": "Fitting a model to data",
+      "summary": "Why \"linear\" does not mean \"a straight line\", and what turns on it"
+    },
+    "bignum": {
+      "title": "Multiplying enormous numbers",
+      "summary": "Multiplication through the frequency domain, and the quiet error it brings"
+    },
+    "planning": {
+      "title": "Production planning",
+      "summary": "Shadow prices: the most useful number nobody reads"
+    }
+  },
+  "about": {
+    "title": "About",
+    "licence": {
+      "title": "Licence and sources",
+      "body": "The numerical methods here are long-established mathematics, and the implementations were written from the mathematics itself. There is no code or prose from Numerical Recipes, whose licence is unusually restrictive; the name is different too, so that no connection is implied where none exists."
+    },
+    "method": {
+      "title": "How this was built",
+      "body": "Each module was written with its implementation first and then tests that measure what it claims — convergence order, digits lost, energy drift, operation counts. When a test failed it was not assumed that the code was wrong: about half the failures were false claims of mine, and the text was corrected to match the measurement."
+    },
+    "languages": {
+      "title": "Two languages",
+      "body": "The same numerical core exists here in both TypeScript and C#. That is not an exercise: the C# port turned up four things the TypeScript side had missed, and all four were backported into both test suites."
+    },
+    "tests": "{{typescript}} tests in TypeScript, {{csharp}} in C#"
+  },
+  "errors": {
+    "notFound": "Page not found",
+    "notFoundBody": "The link is probably broken, or the page has not been written yet.",
+    "backHome": "Back to the start"
+  }
+}

@@ -24,5 +24,8 @@ export default defineConfig({
     // from here was removed in Vitest 4, and it failed loudly in the type-check rather than
     // quietly at run time — the better of the two ways for a removed option to go.
     environment: 'node',
+    // The default reporter, plus one that writes the test count the About page displays. See
+    // scripts/count-tests.ts for why the count has to come from the run rather than the source.
+    reporters: ['default', new URL('./scripts/count-tests.ts', import.meta.url).pathname],
   },
 })

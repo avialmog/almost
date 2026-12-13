@@ -1,0 +1,154 @@
+/*
+ * The design tokens, in one place.
+ *
+ * Every colour the site uses is named here by its role and referenced by that name everywhere
+ * else, so light and dark swap in one file and no component carries a hex value. Dark mode is
+ * *selected* rather than computed: the dark series colours are the same eight hues re-stepped
+ * for a dark surface, because inverting a light palette gives colours that are either washed
+ * out or illegible, and which ones is unpredictable.
+ *
+ * The dark values are declared twice on purpose. The media query covers the operating system's
+ * setting; the [data-theme] scope covers the reader's own toggle, which has to win in both
+ * directions — the :not() guard lets an explicit "light" beat an OS set to dark, and :where()
+ * keeps the media block's specificity low enough for the toggle to override it.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces, from the page backwards to the chart. */
+  --surface-page: #ffffff;
+  --surface-card: #ffffff;
+  --surface-sunken: #f7f7f7;
+  --surface-chart: #ffffff;
+  --border-hairline: #e4e4e4;
+  --border-strong: #cfcfcf;
+
+  /* Text. Never a series colour: a light hue is illegible as text on a light surface. */
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --text-inverse: #ffffff;
+
+  /* Accent, for links and controls. The same blue as series slot 1. */
+  --accent: #257de0;
+  --accent-quiet: #cce3fd;
+
+  /*
+   * The categorical series slots, assigned in this fixed order and never cycled.
+   *
+   * The order is the colour-blindness safety mechanism rather than a matter of taste: it is one
+   * of the orderings that clears every adjacent-pair separation gate in both modes. A ninth
+   * series does not get a generated ninth hue — it gets folded into the table view or the chart
+   * gets split, because there is no ninth colour that is safe beside the other eight.
+   *
+   * Four of the light slots sit below 3:1 contrast against a white surface, so every chart on
+   * this site ships its table view. That is not a nicety here; it is the condition under which
+   * this palette is allowed to be used at all.
+   */
+  --series-1: #257de0; /* blue */
+  --series-2: #f47230; /* orange */
+  --series-3: #00b894; /* aqua */
+  --series-4: #f2a600; /* yellow */
+  --series-5: #ee7fac; /* magenta */
+  --series-6: #008a17; /* green */
+  --series-7: #6a4ce2; /* violet */
+  --series-8: #ec4647; /* red */
+
+  /* Chart chrome: one step off the surface, hairline, never dashed. */
+  --grid: #ececec;
+  --axis: #d8d8d8;
+
+  /* Status. Fixed in both modes, and always paired with a word — never colour alone. */
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-serious: #f18a59;
+  --status-critical: #dc3c3d;
+
+  /* Type. One sans for text, one mono for numbers and code. */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Hebrew', sans-serif;
+  --font-mono: 'Cascadia Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Spacing, on a four-pixel grid so everything lines up without thought. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --radius-3: 12px;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 6%), 0 2px 8px rgb(0 0 0 / 4%);
+
+  /* The reading measure. Prose past about 70 characters a line is hard to track back. */
+  --measure: 68ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) {
+    color-scheme: dark;
+
+    --surface-page: #141414;
+    --surface-card: #1f1f1f;
+    --surface-sunken: #191919;
+    --surface-chart: #191919;
+    --border-hairline: #2f2f2f;
+    --border-strong: #454545;
+
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --text-inverse: #141414;
+
+    --accent: #338ced;
+    --accent-quiet: #1b3a5c;
+
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+    --series-8: #eb6263;
+
+    --grid: #2b2b2b;
+    --axis: #3d3d3d;
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 40%), 0 2px 8px rgb(0 0 0 / 30%);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface-page: #141414;
+  --surface-card: #1f1f1f;
+  --surface-sunken: #191919;
+  --surface-chart: #191919;
+  --border-hairline: #2f2f2f;
+  --border-strong: #454545;
+
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --text-inverse: #141414;
+
+  --accent: #338ced;
+  --accent-quiet: #1b3a5c;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+
+  --grid: #2b2b2b;
+  --axis: #3d3d3d;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 40%), 0 2px 8px rgb(0 0 0 / 30%);
+}
