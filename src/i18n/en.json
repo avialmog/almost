@@ -66,6 +66,14 @@
       "title": "Integers, which this language does not have",
       "summary": "The literal 9007199254740993 parses without complaint, and it is the number 9007199254740992"
     },
+    "primes": {
+      "title": "Primes and modular arithmetic",
+      "summary": "Modular multiplication is guaranteed exact to 94,906,265 and is certainly wrong at a modulus of 1e9 + 7"
+    },
+    "counting": {
+      "title": "Counting, when the answer is not a whole number",
+      "summary": "The number of 15-element subsets of a 30-element set comes back as 155,117,519.99999997"
+    },
     "series": {
       "title": "Series and function evaluation",
       "summary": "The Taylor series for e⁻⁴⁰ returns a negative number. Convergence is a claim about the limit, and a computer stops"

@@ -93,6 +93,7 @@ const SHOWS_NAN_DELIBERATELY = new Set([
   'random', // sqrt(-2 * log(0)) in the Box–Muller guard
   'probability', // a softmax that returns no distribution
   'sorting', // the one value no comparator can place in an order
+  'counting', // C(200, 100) by the factorial route: Infinity divided by Infinity
 ])
 
 describe('every lesson renders', () => {
