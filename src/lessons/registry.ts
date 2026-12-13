@@ -14,7 +14,7 @@ import { lazy, type LazyExoticComponent } from 'react'
  * problems with exact answers towards the ones without.
  *
  * Each component is loaded on demand. Every lesson runs its own computations in the browser, so
- * the bundle for all twenty-eight at once is paid for by a reader who opens one.
+ * the bundle for all thirty at once is paid for by a reader who opens one.
  */
 
 export type SectionId =
@@ -65,6 +65,7 @@ export const SECTIONS: readonly SectionId[] = [
 export const LESSONS: readonly Lesson[] = [
   lesson('float', 'numbers', () => import('./FloatLesson')),
   lesson('integers', 'numbers', () => import('./IntegersLesson')),
+  lesson('parsing', 'numbers', () => import('./ParsingLesson')),
   lesson('primes', 'numbers', () => import('./PrimesLesson')),
   lesson('counting', 'numbers', () => import('./CountingLesson')),
   lesson('series', 'numbers', () => import('./SeriesLesson')),
@@ -82,6 +83,7 @@ export const LESSONS: readonly Lesson[] = [
   lesson('probability', 'data', () => import('./ProbabilityLesson')),
   lesson('random', 'data', () => import('./RandomLesson')),
   lesson('sorting', 'data', () => import('./SortingLesson')),
+  lesson('montecarlo', 'data', () => import('./MonteCarloLesson')),
   lesson('kepler', 'applications', () => import('./KeplerLesson')),
   lesson('orbit', 'applications', () => import('./OrbitLesson')),
   lesson('fitting', 'applications', () => import('./FittingLesson')),

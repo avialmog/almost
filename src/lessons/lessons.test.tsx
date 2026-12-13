@@ -86,6 +86,19 @@ describe('the lesson registry', () => {
  * claim is checked by the second assertion below — a lesson on this list that stops showing a NaN
  * is a lesson whose finding has been edited away, and the list should shrink with it.
  */
+/**
+ * The lessons that print the word "undefined" on purpose.
+ *
+ * The assertion below exists because an `undefined` in the markup is almost always a value that
+ * leaked out of a computation into the prose. One lesson genuinely has it as subject matter:
+ * `Number(undefined)` is NaN while `Number(null)` is 0, and a lesson about reading numbers from
+ * untrusted input cannot make that point without naming the value. Same contract as the NaN list —
+ * an entry here is a claim, checked below.
+ */
+const SHOWS_UNDEFINED_DELIBERATELY = new Set([
+  'parsing', // Number(undefined) beside Number(null), which disagree
+])
+
 const SHOWS_NAN_DELIBERATELY = new Set([
   'statistics', // the square root of a negative variance
   'geo', // Vincenty failing to converge between antipodes
@@ -94,6 +107,8 @@ const SHOWS_NAN_DELIBERATELY = new Set([
   'probability', // a softmax that returns no distribution
   'sorting', // the one value no comparator can place in an order
   'counting', // C(200, 100) by the factorial route: Infinity divided by Infinity
+  'parsing', // Number('12px'), and the three other conversions that disagree with it
+  'montecarlo', // Buffon's needle with no hits, which has no answer rather than a wrong one
 ])
 
 describe('every lesson renders', () => {
@@ -112,7 +127,7 @@ describe('every lesson renders', () => {
         // the assertions are on what has to be there: prose, a heading, and no unresolved key.
         expect(markup.length).toBeGreaterThan(2000)
         expect(markup).toContain('<h2>')
-        expect(markup).not.toContain('undefined')
+        if (!SHOWS_UNDEFINED_DELIBERATELY.has(lesson.id)) expect(markup).not.toContain('undefined')
 
         // NaN in the output almost always means a computation leaked one into the prose, so the
         // assertion stays strict — except on the lessons whose subject *is* NaN, where showing it
@@ -124,6 +139,14 @@ describe('every lesson renders', () => {
       })
     }
   }
+
+  it('and every lesson on the undefined list actually shows one', () => {
+    return Promise.all(
+      [...SHOWS_UNDEFINED_DELIBERATELY].map(async (id) => {
+        expect(await renderLesson(id, 'en')).toContain('undefined')
+      }),
+    )
+  })
 
   it('and every lesson on the NaN list actually shows one', () => {
     // The other half of the exemption. Without this, the list is a way to turn the check off and

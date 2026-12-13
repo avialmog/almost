@@ -66,6 +66,10 @@
       "title": "Integers, which this language does not have",
       "summary": "The literal 9007199254740993 parses without complaint, and it is the number 9007199254740992"
     },
+    "parsing": {
+      "title": "Reading a number from text",
+      "summary": "Four conversions, and Number(\"\") is zero — so an empty form field becomes a quantity of zero"
+    },
     "primes": {
       "title": "Primes and modular arithmetic",
       "summary": "Modular multiplication is guaranteed exact to 94,906,265 and is certainly wrong at a modulus of 1e9 + 7"
@@ -129,6 +133,10 @@
     "random": {
       "title": "Pseudorandom numbers",
       "summary": "Every triple of RANDU's output lies on one of fifteen planes. Exactly, not approximately"
+    },
+    "montecarlo": {
+      "title": "Monte Carlo, and the square root that will not go away",
+      "summary": "A hundred times more darts buys one digit; stratification is worth a hundred thousand, because it changes the exponent"
     },
     "sorting": {
       "title": "Sorting and selection",
