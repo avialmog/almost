@@ -14,7 +14,7 @@ import { lazy, type LazyExoticComponent } from 'react'
  * problems with exact answers towards the ones without.
  *
  * Each component is loaded on demand. Every lesson runs its own computations in the browser, so
- * the bundle for all fourteen at once is paid for by a reader who opens one.
+ * the bundle for all twenty-two at once is paid for by a reader who opens one.
  */
 
 export type SectionId =
@@ -23,7 +23,9 @@ export type SectionId =
   | 'functions'
   | 'dynamics'
   | 'optimisation'
+  | 'data'
   | 'applications'
+  | 'applied'
 
 /** What a lesson module looks like: a default-exported component and nothing else. */
 type LessonModule = { default: () => React.JSX.Element }
@@ -55,11 +57,14 @@ export const SECTIONS: readonly SectionId[] = [
   'functions',
   'dynamics',
   'optimisation',
+  'data',
   'applications',
+  'applied',
 ]
 
 export const LESSONS: readonly Lesson[] = [
   lesson('float', 'numbers', () => import('./FloatLesson')),
+  lesson('series', 'numbers', () => import('./SeriesLesson')),
   lesson('roots', 'functions', () => import('./RootsLesson')),
   lesson('linalg', 'linear', () => import('./LinalgLesson')),
   lesson('interp', 'functions', () => import('./InterpLesson')),
@@ -68,11 +73,18 @@ export const LESSONS: readonly Lesson[] = [
   lesson('fft', 'dynamics', () => import('./FftLesson')),
   lesson('neldermead', 'optimisation', () => import('./NelderMeadLesson')),
   lesson('linprog', 'optimisation', () => import('./LinprogLesson')),
+  lesson('statistics', 'data', () => import('./StatisticsLesson')),
+  lesson('means', 'data', () => import('./MeansLesson')),
+  lesson('probability', 'data', () => import('./ProbabilityLesson')),
+  lesson('random', 'data', () => import('./RandomLesson')),
   lesson('kepler', 'applications', () => import('./KeplerLesson')),
   lesson('orbit', 'applications', () => import('./OrbitLesson')),
   lesson('fitting', 'applications', () => import('./FittingLesson')),
   lesson('bignum', 'applications', () => import('./BignumLesson')),
   lesson('planning', 'applications', () => import('./PlanningLesson')),
+  lesson('money', 'applied', () => import('./MoneyLesson')),
+  lesson('dates', 'applied', () => import('./DatesLesson')),
+  lesson('geo', 'applied', () => import('./GeoLesson')),
 ]
 
 /** The lessons of one section, in reading order. */

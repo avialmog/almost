@@ -13,7 +13,9 @@
       "functions": "Functions",
       "dynamics": "Dynamics",
       "optimisation": "Optimisation",
-      "applications": "Applications"
+      "data": "Data",
+      "applications": "Applications",
+      "applied": "Applied"
     },
     "skipToContent": "Skip to content",
     "menu": "Menu",
@@ -60,6 +62,10 @@
       "title": "What a computer actually holds",
       "summary": "IEEE 754, and why 0.1 + 0.2 is not 0.3"
     },
+    "series": {
+      "title": "Series and function evaluation",
+      "summary": "The Taylor series for e⁻⁴⁰ returns a negative number. Convergence is a claim about the limit, and a computer stops"
+    },
     "roots": {
       "title": "Finding a zero",
       "summary": "Bisection, Newton and the ground between: speed against safety"
@@ -92,6 +98,22 @@
       "title": "Dantzig's simplex",
       "summary": "The same name, a completely different algorithm — and this one proves it"
     },
+    "statistics": {
+      "title": "Variance, median and correlation",
+      "summary": "The textbook formula returns a negative variance — not inaccurate, impossible"
+    },
+    "means": {
+      "title": "Three averages",
+      "summary": "Up 50% then down 50% is an average of zero and a quarter of the money gone"
+    },
+    "probability": {
+      "title": "Probability in logarithms",
+      "summary": "A test that is 99% accurate is right 16.7% of the time"
+    },
+    "random": {
+      "title": "Pseudorandom numbers",
+      "summary": "Every triple of RANDU's output lies on one of fifteen planes. Exactly, not approximately"
+    },
     "kepler": {
       "title": "Where is the planet",
       "summary": "Kepler's equation: the problem root-finders exist for"
@@ -111,6 +133,18 @@
     "planning": {
       "title": "Production planning",
       "summary": "Shadow prices: the most useful number nobody reads"
+    },
+    "money": {
+      "title": "Money and interest",
+      "summary": "Half a cent is not a rounding error — it is a ledger that does not balance"
+    },
+    "dates": {
+      "title": "Dates and calendars",
+      "summary": "31 January plus a month plus a month is not 31 January plus two months"
+    },
+    "geo": {
+      "title": "Navigation on a sphere",
+      "summary": "The spherical law of cosines reports a distance of zero between two points a centimetre apart"
     }
   },
   "about": {
