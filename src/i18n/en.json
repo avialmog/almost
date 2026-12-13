@@ -62,6 +62,10 @@
       "title": "What a computer actually holds",
       "summary": "IEEE 754, and why 0.1 + 0.2 is not 0.3"
     },
+    "integers": {
+      "title": "Integers, which this language does not have",
+      "summary": "The literal 9007199254740993 parses without complaint, and it is the number 9007199254740992"
+    },
     "series": {
       "title": "Series and function evaluation",
       "summary": "The Taylor series for e⁻⁴⁰ returns a negative number. Convergence is a claim about the limit, and a computer stops"
@@ -153,6 +157,10 @@
     "geo": {
       "title": "Navigation on a sphere",
       "summary": "The spherical law of cosines reports a distance of zero between two points a centimetre apart"
+    },
+    "geometry": {
+      "title": "Computational geometry",
+      "summary": "A convex hull of forty-two points that comes back with two vertices, because of one wrong sign"
     }
   },
   "about": {

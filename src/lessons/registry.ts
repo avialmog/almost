@@ -14,7 +14,7 @@ import { lazy, type LazyExoticComponent } from 'react'
  * problems with exact answers towards the ones without.
  *
  * Each component is loaded on demand. Every lesson runs its own computations in the browser, so
- * the bundle for all twenty-four at once is paid for by a reader who opens one.
+ * the bundle for all twenty-six at once is paid for by a reader who opens one.
  */
 
 export type SectionId =
@@ -64,6 +64,7 @@ export const SECTIONS: readonly SectionId[] = [
 
 export const LESSONS: readonly Lesson[] = [
   lesson('float', 'numbers', () => import('./FloatLesson')),
+  lesson('integers', 'numbers', () => import('./IntegersLesson')),
   lesson('series', 'numbers', () => import('./SeriesLesson')),
   lesson('roots', 'functions', () => import('./RootsLesson')),
   lesson('linalg', 'linear', () => import('./LinalgLesson')),
@@ -87,6 +88,7 @@ export const LESSONS: readonly Lesson[] = [
   lesson('money', 'applied', () => import('./MoneyLesson')),
   lesson('dates', 'applied', () => import('./DatesLesson')),
   lesson('geo', 'applied', () => import('./GeoLesson')),
+  lesson('geometry', 'applied', () => import('./GeometryLesson')),
 ]
 
 /** The lessons of one section, in reading order. */
