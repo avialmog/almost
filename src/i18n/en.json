@@ -1,7 +1,7 @@
 {
   "site": {
-    "name": "Almost",
-    "tagline": "The mathematics a computer can do — and everywhere it is only almost right",
+    "name": "Epsilon",
+    "tagline": "The smallest difference a computer can tell — and everything that hides below it",
     "description": "An interactive collection of numerical methods: what they do, where they break, and how to tell when it happens."
   },
   "nav": {
@@ -44,7 +44,7 @@
     "undrawable": "off scale"
   },
   "home": {
-    "title": "Almost",
+    "title": "Epsilon",
     "lead": "A computer does not do mathematics. It does something very like it, most of the time.",
     "body": [
       "Every real number a computer holds is an approximation. Every integral it computes is a finite sum. Every derivative is a difference. Every solution to a system of equations is the exact solution to a slightly different system. Usually none of that matters — and when it does, it almost always matters quietly.",
@@ -52,8 +52,8 @@
       "Every claim on these pages is measured in code rather than quoted. Where a measurement contradicted what I had written — which happened about half the time — the text was corrected and the measurement kept."
     ],
     "startHere": "Start here",
-    "whyName": "Why \"Almost\"",
-    "whyNameBody": "The classic book on this subject is under copyright with an unusually restrictive licence. The methods themselves are public mathematics; the implementations here were written from the mathematics, not from the book. \"Almost\" is also an accurate description of what numerical computation returns."
+    "whyName": "Why \"Epsilon\"",
+    "whyNameBody": "Machine epsilon is the first lesson here and the limit behind every later one: the smallest relative difference a computer can represent, and therefore the floor under every error in this collection. It is also not what C# means by double.Epsilon, which is a different quantity by a factor of 10^292 — a confusion the C# port had to work around, and a fair warning about the whole subject. The classic book on numerical methods is under copyright with an unusually restrictive licence; the methods themselves are public mathematics, and the implementations here were written from the mathematics rather than from the book."
   },
   "lessons": {
     "float": {
